@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealerRefresh Top100 — Voices Shaping Auto Retail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dr-navy:#0065B2;
+    --dr-navy-deep:#003B6E;
+    --dr-navy-ink:#001E3D;
+    --dr-gold:#D4A33A;
+    --dr-cream:#F7F2E8;
+    --dr-paper:#FAF8F3;
+    --dr-rule:#1A2738;
+    --dr-mute:#5E6877;
+    --dr-red:#C8412C;
+    --dr-green:#1F7A4D;
+    --display:'Fraunces',serif;
+    --body:'Inter Tight',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--dr-paper);
+    color:var(--dr-navy-ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--dr-gold);color:var(--dr-navy-ink)}
+
+  /* ============ MASTHEAD ============ */
+  .masthead{
+    background:var(--dr-navy-ink);
+    color:var(--dr-cream);
+    border-bottom:3px solid var(--dr-gold);
+  }
+  .masthead-bar{
+    max-width:1280px;margin:0 auto;padding:14px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .masthead-bar a{color:var(--dr-cream);text-decoration:none;opacity:.7;transition:opacity .2s}
+  .masthead-bar a:hover{opacity:1}
+  .masthead-logo{display:flex;align-items:baseline;gap:10px}
+  .masthead-logo strong{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:none}
+  .masthead-logo span{opacity:.5}
+  .masthead-nav{display:flex;gap:28px}
+
+  /* ============ HERO ============ */
+  .hero{
+    background:var(--dr-navy-ink);
+    color:var(--dr-cream);
+    padding:80px 32px 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid-bg{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(212,163,58,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(212,163,58,.04) 1px,transparent 1px);
+    background-size:48px 48px;
+    pointer-events:none;
+  }
+  .hero-inner{max-width:1280px;margin:0 auto;position:relative;z-index:2}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--dr-gold);
+    margin-bottom:24px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";display:inline-block;width:32px;height:1px;background:var(--dr-gold)}
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(48px,7vw,104px);
+    line-height:.92;
+    letter-spacing:-.025em;
+    max-width:1100px;
+    font-variation-settings:"opsz" 144;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--dr-gold);
+    font-variation-settings:"opsz" 144;
+  }
+  .hero-sub{
+    margin-top:36px;
+    font-family:var(--display);
+    font-weight:400;
+    font-style:italic;
+    font-size:22px;
+    line-height:1.45;
+    max-width:680px;
+    color:rgba(247,242,232,.85);
+    border-left:2px solid var(--dr-gold);
+    padding-left:20px;
+  }
+
+  .hero-meta{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    border-top:1px solid rgba(212,163,58,.3);
+    border-bottom:1px solid rgba(212,163,58,.3);
+  }
+  .hero-stat{
+    padding:24px 24px 24px 0;
+    border-right:1px solid rgba(212,163,58,.15);
+  }
+  .hero-stat:last-child{border-right:none}
+  .hero-stat-num{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:42px;
+    line-height:1;
+    color:var(--dr-cream);
+  }
+  .hero-stat-lbl{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--dr-gold);
+    margin-top:8px;
+  }
+
+  /* ============ INTRO STRIP ============ */
+  .intro-strip{
+    background:var(--dr-cream);
+    padding:48px 32px;
+    border-bottom:1px solid rgba(0,30,61,.08);
+  }
+  .intro-strip-inner{
+    max-width:1280px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;
+  }
+  .intro-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--dr-navy);
+    font-weight:700;
+  }
+  .intro-text{
+    font-family:var(--display);
+    font-size:24px;
+    line-height:1.4;
+    font-weight:400;
+    color:var(--dr-navy-ink);
+  }
+  .intro-text strong{font-weight:600;background:linear-gradient(transparent 60%,rgba(212,163,58,.4) 60%)}
+
+  /* ============ FILTERS ============ */
+  .controls{
+    background:var(--dr-paper);
+    border-bottom:1px solid rgba(0,30,61,.1);
+    padding:32px;
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(8px);
+    background:rgba(250,248,243,.96);
+  }
+  .controls-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+  .filter-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .filter-label{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--dr-mute);
+    margin-right:8px;
+  }
+  .chip{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.05em;
+    padding:8px 14px;
+    border:1px solid rgba(0,30,61,.15);
+    background:transparent;
+    color:var(--dr-navy-ink);
+    cursor:pointer;
+    transition:all .15s;
+    text-transform:uppercase;
+  }
+  .chip:hover{border-color:var(--dr-navy);background:white}
+  .chip.active{background:var(--dr-navy-ink);color:var(--dr-cream);border-color:var(--dr-navy-ink)}
+  .chip.role-dealer.active{background:var(--dr-navy);border-color:var(--dr-navy)}
+  .chip.role-vendor.active{background:#7A3E1F;border-color:#7A3E1F}
+  .chip.role-hybrid.active{background:var(--dr-gold);color:var(--dr-navy-ink);border-color:var(--dr-gold)}
+  .chip.role-oem.active{background:var(--dr-green);border-color:var(--dr-green)}
+
+  .sort{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--dr-mute);
+    border:1px solid rgba(0,30,61,.15);
+    padding:8px 32px 8px 14px;
+    background:white;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%235E6877' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+  }
+
+  /* ============ DIRECTORY ============ */
+  .directory{
+    max-width:1280px;
+    margin:0 auto;
+    padding:64px 32px 80px;
+  }
+  .section-header{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:40px;
+    border-bottom:2px solid var(--dr-navy-ink);
+    padding-bottom:16px;
+  }
+  .section-header h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:32px;
+    letter-spacing:-.015em;
+  }
+  .section-header h2 em{font-style:italic;color:var(--dr-mute);font-weight:400;font-size:22px;margin-left:8px}
+  .section-header .count{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--dr-mute);
+    text-transform:uppercase;
+  }
+
+  /* ============ FEATURED ROW (Top 3) ============ */
+  .featured-row{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:24px;
+    margin-bottom:48px;
+  }
+  .featured-card{
+    background:white;
+    border:1px solid rgba(0,30,61,.12);
+    padding:32px;
+    position:relative;
+    transition:all .2s;
+    cursor:pointer;
+  }
+  .featured-card:hover{border-color:var(--dr-navy-ink);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,30,61,.08)}
+  .featured-card.lead{
+    background:var(--dr-navy-ink);
+    color:var(--dr-cream);
+    border-color:var(--dr-navy-ink);
+  }
+  .featured-card.lead .name{color:var(--dr-cream)}
+  .featured-card.lead .role-tag{color:var(--dr-gold)}
+  .featured-card.lead .domain-tag{background:rgba(247,242,232,.1);color:var(--dr-cream);border-color:rgba(212,163,58,.3)}
+  .featured-card.lead .bio{color:rgba(247,242,232,.85)}
+  .featured-card.lead .pattern-bar{background:rgba(247,242,232,.15)}
+  .featured-card.lead .pattern-bar-fill{background:var(--dr-gold)}
+  .featured-card.lead .meta-num{color:var(--dr-gold)}
+  .featured-card.lead .meta-lbl{color:rgba(247,242,232,.6)}
+
+  .rank-badge{
+    position:absolute;
+    top:24px;right:24px;
+    font-family:var(--display);
+    font-weight:900;
+    font-size:48px;
+    line-height:1;
+    color:var(--dr-gold);
+    font-style:italic;
+    opacity:.95;
+  }
+  .featured-card.lead .rank-badge{color:var(--dr-gold)}
+
+  .avatar-row{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+  .avatar{
+    width:64px;height:64px;
+    background:linear-gradient(135deg,var(--dr-navy) 0%,var(--dr-navy-deep) 100%);
+    color:white;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:700;font-size:24px;
+    border-radius:2px;
+    flex-shrink:0;
+  }
+  .featured-card.lead .avatar{background:linear-gradient(135deg,var(--dr-gold) 0%,#A87E1F 100%);color:var(--dr-navy-ink)}
+  .name-block{flex:1}
+  .name{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;letter-spacing:-.01em}
+  .handle{font-family:var(--mono);font-size:11px;color:var(--dr-mute);margin-top:4px}
+  .role-tag{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--dr-navy);
+    font-weight:700;
+    margin-top:6px;
+  }
+
+  .bio{
+    font-size:14px;
+    line-height:1.5;
+    color:var(--dr-navy-ink);
+    margin:16px 0 20px;
+    font-style:italic;
+    font-family:var(--display);
+    font-weight:400;
+  }
+
+  .domains{
+    margin-bottom:20px;
+  }
+  .domains-lbl{
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--dr-mute);
+    margin-bottom:10px;
+  }
+  .featured-card.lead .domains-lbl{color:rgba(247,242,232,.5)}
+  .domain-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .domain-tag{
+    font-family:var(--mono);
+    font-size:10px;
+    padding:4px 8px;
+    background:var(--dr-cream);
+    border:1px solid rgba(0,30,61,.08);
+    color:var(--dr-navy-ink);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .domain-tag.primary{background:var(--dr-navy-ink);color:var(--dr-cream);border-color:var(--dr-navy-ink)}
+
+  .pattern{
+    margin-top:20px;
+    padding-top:20px;
+    border-top:1px solid rgba(0,30,61,.08);
+  }
+  .featured-card.lead .pattern{border-top-color:rgba(212,163,58,.2)}
+  .pattern-row{display:flex;justify-content:space-between;margin-bottom:8px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+  .pattern-row span:last-child{color:var(--dr-mute)}
+  .featured-card.lead .pattern-row span:last-child{color:rgba(247,242,232,.6)}
+  .pattern-bar{
+    width:100%;height:4px;
+    background:rgba(0,30,61,.06);
+    margin-bottom:12px;
+  }
+  .pattern-bar-fill{height:100%;background:var(--dr-navy-ink)}
+  .pattern-bar-fill.gold{background:var(--dr-gold)}
+
+  .card-meta{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:20px;
+    padding-top:20px;
+    border-top:1px solid rgba(0,30,61,.08);
+  }
+  .featured-card.lead .card-meta{border-top-color:rgba(212,163,58,.2)}
+  .meta-num{font-family:var(--display);font-weight:700;font-size:24px;line-height:1;color:var(--dr-navy-ink)}
+  .meta-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dr-mute);margin-top:4px}
+
+  /* ============ LIST ============ */
+  .list-section{
+    margin-top:48px;
+  }
+  .list-row{
+    display:grid;
+    grid-template-columns:48px 56px 1.4fr 1.2fr 1fr 100px;
+    gap:24px;
+    padding:24px 0;
+    border-bottom:1px solid rgba(0,30,61,.1);
+    align-items:center;
+    transition:background .15s;
+    cursor:pointer;
+  }
+  .list-row:hover{background:var(--dr-cream)}
+  .list-row.header{
+    border-bottom:1px solid var(--dr-navy-ink);
+    padding-bottom:12px;
+    cursor:default;
+  }
+  .list-row.header:hover{background:transparent}
+  .list-row.header > div{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--dr-mute);
+    font-weight:600;
+  }
+  .row-rank{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:28px;
+    color:var(--dr-navy-ink);
+    font-style:italic;
+    line-height:1;
+  }
+  .row-avatar{
+    width:44px;height:44px;
+    background:linear-gradient(135deg,var(--dr-navy) 0%,var(--dr-navy-deep) 100%);
+    color:white;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:700;font-size:16px;
+    border-radius:2px;
+  }
+  .row-avatar.vendor{background:linear-gradient(135deg,#7A3E1F 0%,#4F2812 100%)}
+  .row-avatar.hybrid{background:linear-gradient(135deg,var(--dr-gold) 0%,#A87E1F 100%);color:var(--dr-navy-ink)}
+  .row-avatar.oem{background:linear-gradient(135deg,var(--dr-green) 0%,#0F4A2D 100%)}
+
+  .row-name{display:flex;flex-direction:column;gap:2px}
+  .row-name strong{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.2}
+  .row-name .handle{font-family:var(--mono);font-size:11px;color:var(--dr-mute);margin-top:2px}
+
+  .row-role{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--dr-navy-ink);
+    font-weight:600;
+  }
+  .row-role .role-pill{
+    display:inline-block;
+    padding:2px 8px;
+    margin-right:6px;
+    font-size:9px;
+    background:var(--dr-navy-ink);
+    color:var(--dr-cream);
+    letter-spacing:.1em;
+  }
+  .row-role .role-pill.vendor{background:#7A3E1F}
+  .row-role .role-pill.hybrid{background:var(--dr-gold);color:var(--dr-navy-ink)}
+  .row-role .role-pill.oem{background:var(--dr-green)}
+  .row-org{font-size:12px;color:var(--dr-mute);margin-top:4px}
+
+  .row-domains{display:flex;flex-wrap:wrap;gap:4px}
+  .row-domains .domain-tag{font-size:9px;padding:3px 6px}
+
+  .row-cta{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--dr-navy);
+    text-decoration:none;
+    border-bottom:1px solid var(--dr-navy);
+    padding-bottom:2px;
+    justify-self:end;
+    font-weight:600;
+  }
+
+  /* ============ MEMBER DETAIL (mock-up of the click-through) ============ */
+  .detail-section{
+    background:var(--dr-navy-ink);
+    color:var(--dr-cream);
+    padding:80px 32px;
+    margin-top:80px;
+  }
+  .detail-inner{max-width:1280px;margin:0 auto}
+  .detail-eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--dr-gold);
+    margin-bottom:16px;
+  }
+  .detail-title{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:48px;
+    letter-spacing:-.02em;
+    margin-bottom:8px;
+  }
+  .detail-title em{font-style:italic;color:var(--dr-gold);font-weight:400}
+  .detail-sub{
+    font-family:var(--display);
+    font-style:italic;
+    color:rgba(247,242,232,.7);
+    font-size:18px;
+    margin-bottom:48px;
+  }
+
+  .profile-card{
+    background:rgba(247,242,232,.04);
+    border:1px solid rgba(212,163,58,.2);
+    padding:48px;
+  }
+  .profile-header{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:32px;
+    align-items:center;
+    margin-bottom:40px;
+    padding-bottom:32px;
+    border-bottom:1px solid rgba(212,163,58,.2);
+  }
+  .profile-avatar{
+    width:96px;height:96px;
+    background:linear-gradient(135deg,var(--dr-gold) 0%,#A87E1F 100%);
+    color:var(--dr-navy-ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:700;font-size:36px;
+    border-radius:2px;
+  }
+  .profile-name h3{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:36px;
+    letter-spacing:-.015em;
+    line-height:1.1;
+  }
+  .profile-name .handle{
+    font-family:var(--mono);
+    color:rgba(247,242,232,.6);
+    margin-top:6px;
+    font-size:13px;
+  }
+  .profile-name .org{
+    font-family:var(--display);
+    font-style:italic;
+    color:var(--dr-gold);
+    font-size:16px;
+    margin-top:10px;
+  }
+  .profile-tenure{
+    text-align:right;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:rgba(247,242,232,.6);
+  }
+  .profile-tenure strong{
+    display:block;
+    font-family:var(--display);
+    font-style:italic;
+    font-size:32px;
+    color:var(--dr-gold);
+    font-weight:700;
+    margin-bottom:4px;
+    letter-spacing:0;
+    text-transform:none;
+  }
+
+  .ai-summary{
+    background:rgba(212,163,58,.06);
+    border-left:3px solid var(--dr-gold);
+    padding:28px 32px;
+    margin-bottom:40px;
+    position:relative;
+  }
+  .ai-summary-lbl{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--dr-gold);
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .ai-summary-lbl::before{
+    content:"✦";font-style:normal;font-size:14px;
+  }
+  .ai-summary p{
+    font-family:var(--display);
+    font-size:18px;
+    line-height:1.55;
+    color:var(--dr-cream);
+  }
+
+  .profile-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  .profile-block h4{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--dr-gold);
+    margin-bottom:20px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(212,163,58,.2);
+  }
+
+  .domain-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:14px;
+  }
+  .domain-name{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:15px;
+    width:200px;
+    flex-shrink:0;
+  }
+  .domain-track{
+    flex:1;height:6px;
+    background:rgba(247,242,232,.08);
+    position:relative;
+  }
+  .domain-fill{
+    position:absolute;left:0;top:0;height:100%;
+    background:var(--dr-gold);
+  }
+  .domain-count{
+    font-family:var(--mono);
+    font-size:11px;
+    color:rgba(247,242,232,.7);
+    width:50px;
+    text-align:right;
+    flex-shrink:0;
+  }
+
+  .contrib-pattern{margin-top:12px}
+  .contrib-row{display:flex;justify-content:space-between;margin-bottom:8px;font-family:var(--mono);font-size:11px}
+  .contrib-row span:first-child{text-transform:uppercase;letter-spacing:.05em}
+  .contrib-row span:last-child{color:var(--dr-gold);font-weight:700}
+  .contrib-bar{
+    width:100%;height:4px;
+    background:rgba(247,242,232,.08);
+    margin-bottom:14px;
+  }
+  .contrib-bar-fill{height:100%;background:var(--dr-cream)}
+
+  .awards-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  .award-medallion{
+    width:56px;height:56px;
+    background:radial-gradient(circle at 30% 30%,var(--dr-gold) 0%,#8A6519 100%);
+    border:2px solid var(--dr-gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);
+    font-weight:900;
+    font-size:18px;
+    color:var(--dr-navy-ink);
+    cursor:pointer;
+    transition:transform .2s;
+    position:relative;
+  }
+  .award-medallion:hover{transform:scale(1.1) rotate(-6deg)}
+  .award-medallion::after{
+    content:attr(data-label);
+    position:absolute;
+    bottom:-22px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:var(--mono);
+    font-size:8px;
+    color:rgba(247,242,232,.6);
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .how-it-works{
+    background:var(--dr-cream);
+    padding:80px 32px;
+  }
+  .how-inner{max-width:1280px;margin:0 auto}
+  .how-eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--dr-navy);
+    margin-bottom:16px;
+  }
+  .how-title{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:48px;
+    letter-spacing:-.02em;
+    margin-bottom:8px;
+    max-width:800px;
+  }
+  .how-title em{font-style:italic;color:var(--dr-mute);font-weight:400}
+  .how-sub{
+    font-family:var(--display);
+    font-style:italic;
+    color:var(--dr-mute);
+    font-size:18px;
+    margin-bottom:56px;
+    max-width:680px;
+  }
+
+  .how-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+  }
+  .how-step{
+    background:white;
+    padding:36px 32px;
+    border:1px solid rgba(0,30,61,.08);
+    position:relative;
+  }
+  .how-step-num{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:64px;
+    color:var(--dr-gold);
+    line-height:.9;
+    font-style:italic;
+    margin-bottom:16px;
+  }
+  .how-step h3{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:-.01em;
+    margin-bottom:12px;
+  }
+  .how-step p{
+    font-size:14px;
+    line-height:1.55;
+    color:var(--dr-mute);
+  }
+  .how-step .note{
+    margin-top:20px;
+    padding-top:16px;
+    border-top:1px solid rgba(0,30,61,.08);
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.05em;
+    color:var(--dr-navy);
+    text-transform:uppercase;
+  }
+
+  /* ============ FOOTER CTA ============ */
+  .footer-cta{
+    background:var(--dr-navy-ink);
+    color:var(--dr-cream);
+    padding:80px 32px;
+    text-align:center;
+    border-top:3px solid var(--dr-gold);
+  }
+  .footer-cta h2{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(36px,5vw,64px);
+    line-height:1;
+    letter-spacing:-.025em;
+    max-width:900px;
+    margin:0 auto 24px;
+  }
+  .footer-cta h2 em{font-style:italic;color:var(--dr-gold);font-weight:400}
+  .footer-cta p{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:20px;
+    color:rgba(247,242,232,.75);
+    max-width:600px;
+    margin:0 auto 40px;
+  }
+  .footer-cta-btn{
+    display:inline-block;
+    padding:18px 40px;
+    background:var(--dr-gold);
+    color:var(--dr-navy-ink);
+    text-decoration:none;
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    border:none;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .footer-cta-btn:hover{background:var(--dr-cream);transform:translateY(-2px);box-shadow:0 12px 32px rgba(212,163,58,.3)}
+
+  .legal{
+    margin-top:64px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.1em;
+    color:rgba(247,242,232,.4);
+    text-transform:uppercase;
+  }
+
+  /* ============ ANNOTATION OVERLAY (mockup notes) ============ */
+  .mock-flag{
+    position:fixed;
+    top:16px;
+    right:16px;
+    background:var(--dr-red);
+    color:white;
+    font-family:var(--mono);
+    font-size:10px;
+    padding:8px 14px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    z-index:100;
+    font-weight:700;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+  }
+
+  @media (max-width:1024px){
+    .featured-row{grid-template-columns:1fr}
+    .list-row{grid-template-columns:32px 44px 1fr 1fr;gap:12px}
+    .list-row > div:nth-child(5),
+    .list-row > div:nth-child(6),
+    .list-row.header > div:nth-child(5),
+    .list-row.header > div:nth-child(6){display:none}
+    .hero-meta{grid-template-columns:repeat(2,1fr)}
+    .hero-stat{border-right:none;border-bottom:1px solid rgba(212,163,58,.15)}
+    .intro-strip-inner{grid-template-columns:1fr;gap:24px}
+    .how-grid{grid-template-columns:1fr}
+    .profile-grid{grid-template-columns:1fr}
+    .profile-header{grid-template-columns:1fr;text-align:center}
+    .profile-tenure{text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-flag">Mockup · Not Live</div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-bar">
+    <div class="masthead-logo">
+      <strong>DealerRefresh</strong>
+      <span>/</span>
+      <span>Top100</span>
+    </div>
+    <nav class="masthead-nav">
+      <a href="#">Forums</a>
+      <a href="#">Resources</a>
+      <a href="#">Awards</a>
+      <a href="#" style="color:var(--dr-gold)">Top100</a>
+      <a href="#">Log In</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">A Living Index · Updated Yearly</div>
+    <h1>DealerRefresh <em>Top100.</em></h1>
+    <p class="hero-sub">
+      Twenty years of threads. A million posts. Who are the best and brightest — the ones sharing the ideas
+      everyone else came here to read? We classified every post to find out.
+    </p>
+
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <div class="hero-stat-num">1.2M+</div>
+        <div class="hero-stat-lbl">Posts Classified</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">14</div>
+        <div class="hero-stat-lbl">Domain Categories</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">20 yrs</div>
+        <div class="hero-stat-lbl">Of Forum History</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">Yearly</div>
+        <div class="hero-stat-lbl">Refresh Cycle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<section class="intro-strip">
+  <div class="intro-strip-inner">
+    <div class="intro-label">About this index</div>
+    <div class="intro-text">
+      DealerRefresh has always attracted the people who actually do the work — dealers, vendors, OEM operators, and the hybrids who've worked all three sides. The Top100 doesn't rank them. <strong>It surfaces who consistently shows up with substance, in which domains, and lets the contribution patterns speak for themselves.</strong> DR is the platform. The Top100 is the velcro.
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="controls-inner">
+    <div class="filter-group">
+      <span class="filter-label">Role</span>
+      <button class="chip active">All</button>
+      <button class="chip role-dealer active">Dealer</button>
+      <button class="chip role-vendor active">Vendor</button>
+      <button class="chip role-hybrid active">Hybrid</button>
+      <button class="chip role-oem active">OEM</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Domain</span>
+      <button class="chip">All Domains</button>
+      <button class="chip">Inventory</button>
+      <button class="chip">CRM</button>
+      <button class="chip">Digital Retail</button>
+      <button class="chip">+11 more</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Sort</span>
+      <select class="sort">
+        <option>Contribution Depth</option>
+        <option>Most Active 90 Days</option>
+        <option>Longevity</option>
+        <option>Threads Started</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- DIRECTORY -->
+<section class="directory">
+
+  <div class="section-header">
+    <h2>The Index <em>· Featured this week</em></h2>
+    <div class="count">Showing 1–100 of 100</div>
+  </div>
+
+  <!-- FEATURED TOP 3 -->
+  <div class="featured-row">
+
+    <!-- LEAD CARD -->
+    <article class="featured-card lead">
+      <div class="rank-badge">01</div>
+      <div class="avatar-row">
+        <div class="avatar">AS</div>
+        <div class="name-block">
+          <div class="name">Alex Snyder</div>
+          <div class="handle">@alex-snyder</div>
+          <div class="role-tag">Hybrid · Founder, Operator</div>
+        </div>
+      </div>
+      <p class="bio">
+        Twenty years of building the room car people actually want to be in. Posts across every major domain
+        because he's worked every major seat — store, vendor, infrastructure.
+      </p>
+      <div class="domains">
+        <div class="domains-lbl">Primary Domains</div>
+        <div class="domain-tags">
+          <span class="domain-tag primary">Forum Strategy</span>
+          <span class="domain-tag primary">Digital Retail</span>
+          <span class="domain-tag">Industry Analysis</span>
+          <span class="domain-tag">Vendor Eval</span>
+        </div>
+      </div>
+      <div class="pattern">
+        <div class="pattern-row"><span>Original Insight</span><span>54%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill gold" style="width:54%"></div></div>
+        <div class="pattern-row"><span>Question Answered</span><span>31%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill gold" style="width:31%"></div></div>
+        <div class="pattern-row"><span>Debate / Counter</span><span>15%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill gold" style="width:15%"></div></div>
+      </div>
+      <div class="card-meta">
+        <div><div class="meta-num">19y</div><div class="meta-lbl">Tenure</div></div>
+        <div><div class="meta-num">3,907</div><div class="meta-lbl">Posts</div></div>
+        <div><div class="meta-num">2,884</div><div class="meta-lbl">Reactions</div></div>
+      </div>
+    </article>
+
+    <!-- CARD 2 -->
+    <article class="featured-card">
+      <div class="rank-badge">02</div>
+      <div class="avatar-row">
+        <div class="avatar" style="background:linear-gradient(135deg,#7A3E1F 0%,#4F2812 100%)">JK</div>
+        <div class="name-block">
+          <div class="name">Jeff Kershner</div>
+          <div class="handle">@jeff-kershner</div>
+          <div class="role-tag" style="color:#7A3E1F">Vendor · Founder</div>
+        </div>
+      </div>
+      <p class="bio">
+        Originator. Twenty years of moderation, thread-starting, and keeping the signal clean before "community
+        management" was a job title.
+      </p>
+      <div class="domains">
+        <div class="domains-lbl">Primary Domains</div>
+        <div class="domain-tags">
+          <span class="domain-tag primary">Forum Strategy</span>
+          <span class="domain-tag primary">SEO / Marketing</span>
+          <span class="domain-tag">Industry Analysis</span>
+        </div>
+      </div>
+      <div class="pattern">
+        <div class="pattern-row"><span>Question Answered</span><span>48%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill" style="width:48%"></div></div>
+        <div class="pattern-row"><span>Original Insight</span><span>38%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill" style="width:38%"></div></div>
+        <div class="pattern-row"><span>Community Reply</span><span>14%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill" style="width:14%"></div></div>
+      </div>
+      <div class="card-meta">
+        <div><div class="meta-num">20y</div><div class="meta-lbl">Tenure</div></div>
+        <div><div class="meta-num">4,729</div><div class="meta-lbl">Posts</div></div>
+        <div><div class="meta-num">1,911</div><div class="meta-lbl">Reactions</div></div>
+      </div>
+    </article>
+
+    <!-- CARD 3 -->
+    <article class="featured-card">
+      <div class="rank-badge">03</div>
+      <div class="avatar-row">
+        <div class="avatar">DS</div>
+        <div class="name-block">
+          <div class="name">Dan Sayer</div>
+          <div class="handle">@dan-sayer</div>
+          <div class="role-tag">Dealer · Director of Sales Dev / Marketing</div>
+        </div>
+      </div>
+      <p class="bio">
+        Executive-level dealer voice with a data-driven, no-hype lens on marketplaces and CRM. The kind of
+        contributor who cuts through vendor marketing and asks what actually moves the needle at the store.
+      </p>
+      <div class="domains">
+        <div class="domains-lbl">Primary Domains</div>
+        <div class="domain-tags">
+          <span class="domain-tag primary">CRM</span>
+          <span class="domain-tag primary">Marketplaces</span>
+          <span class="domain-tag">Compliance</span>
+        </div>
+      </div>
+      <div class="pattern">
+        <div class="pattern-row"><span>Original Insight</span><span>46%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill" style="width:46%"></div></div>
+        <div class="pattern-row"><span>Debate / Counter</span><span>32%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill" style="width:32%"></div></div>
+        <div class="pattern-row"><span>Vendor Review</span><span>22%</span></div>
+        <div class="pattern-bar"><div class="pattern-bar-fill" style="width:22%"></div></div>
+      </div>
+      <div class="card-meta">
+        <div><div class="meta-num">16y</div><div class="meta-lbl">Tenure</div></div>
+        <div><div class="meta-num">563</div><div class="meta-lbl">Posts</div></div>
+        <div><div class="meta-num">617</div><div class="meta-lbl">Reactions</div></div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- LIST -->
+  <div class="list-section">
+    <div class="list-row header">
+      <div>Rank</div>
+      <div></div>
+      <div>Member</div>
+      <div>Role / Org</div>
+      <div>Top Domains</div>
+      <div></div>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">04</div>
+      <div class="row-avatar hybrid">CH</div>
+      <div class="row-name"><strong>Craig Hambley</strong><span class="handle">@craigh</span></div>
+      <div class="row-role"><span class="role-pill hybrid">Hybrid</span>Super Moderator<div class="row-org">Ontario, Canada</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">Web Platforms</span>
+        <span class="domain-tag">Lead Data</span>
+        <span class="domain-tag">Photography</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">05</div>
+      <div class="row-avatar vendor">RL</div>
+      <div class="row-name"><strong>Ryan Leslie</strong><span class="handle">@ryan.leslie</span></div>
+      <div class="row-role"><span class="role-pill vendor">Vendor</span>VP Vehicle Strategy<div class="row-org">vAuto / Cox Automotive</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">Inventory & Merch</span>
+        <span class="domain-tag">Data / Analytics</span>
+        <span class="domain-tag">Used Car Ops</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">06</div>
+      <div class="row-avatar">RE</div>
+      <div class="row-name"><strong>Ryan Everson</strong><span class="handle">@ryan-everson</span></div>
+      <div class="row-role"><span class="role-pill">Dealer</span>GM<div class="row-org">Independent Group</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">CRM</span>
+        <span class="domain-tag">BDC / Process</span>
+        <span class="domain-tag">Used Car Ops</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">07</div>
+      <div class="row-avatar hybrid">KF</div>
+      <div class="row-name"><strong>Kevin Frye</strong><span class="handle">@kevinfrye</span></div>
+      <div class="row-role"><span class="role-pill hybrid">Hybrid</span>Digital Strategy<div class="row-org">Jay Wolfe Auto Group</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">Digital Retail</span>
+        <span class="domain-tag">SEO / Marketing</span>
+        <span class="domain-tag">Industry Analysis</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">08</div>
+      <div class="row-avatar hybrid">JP</div>
+      <div class="row-name"><strong>Joe Pistell</strong><span class="handle">@joe-pistell · Uncle Joe</span></div>
+      <div class="row-role"><span class="role-pill hybrid">Hybrid</span>Patent Holder / Consultant<div class="row-org">AutoMagic Labs</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">Inventory & Merch</span>
+        <span class="domain-tag">Digital Retail</span>
+        <span class="domain-tag">Industry Analysis</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">09</div>
+      <div class="row-avatar vendor">CC</div>
+      <div class="row-name"><strong>Chris Cachor</strong><span class="handle">@chris-cachor</span></div>
+      <div class="row-role"><span class="role-pill vendor">Vendor</span>Founder<div class="row-org">GoMoto</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">Digital Retail</span>
+        <span class="domain-tag">CX / Showroom</span>
+        <span class="domain-tag">F&I</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">10</div>
+      <div class="row-avatar hybrid">JB</div>
+      <div class="row-name"><strong>Jon Berna</strong><span class="handle">@jon.berna</span></div>
+      <div class="row-role"><span class="role-pill hybrid">Hybrid</span>Founder<div class="row-org">Quantum5</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">BDC / Process</span>
+        <span class="domain-tag">Training</span>
+        <span class="domain-tag">CRM</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">11</div>
+      <div class="row-avatar vendor">SP</div>
+      <div class="row-name"><strong>Stefan Precup</strong><span class="handle">@stefan-precup</span></div>
+      <div class="row-role"><span class="role-pill vendor">Vendor</span>Founder<div class="row-org">Driver Cars</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">Digital Retail</span>
+        <span class="domain-tag">CX / Showroom</span>
+        <span class="domain-tag">F&I</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">12</div>
+      <div class="row-avatar">MH</div>
+      <div class="row-name"><strong>Matt Haiken</strong><span class="handle">@matt-haiken</span></div>
+      <div class="row-role"><span class="role-pill">Dealer</span>Principal<div class="row-org">Prestige Imports</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">Industry Analysis</span>
+        <span class="domain-tag">Marketplaces</span>
+        <span class="domain-tag">Vendor Eval</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row">
+      <div class="row-rank">13</div>
+      <div class="row-avatar oem">JR</div>
+      <div class="row-name"><strong>Jessica Ruth</strong><span class="handle">@jessicaruth</span></div>
+      <div class="row-role"><span class="role-pill oem">OEM</span>Digital Lead<div class="row-org">National OEM</div></div>
+      <div class="row-domains">
+        <span class="domain-tag">OEM Programs</span>
+        <span class="domain-tag">SEO / Marketing</span>
+        <span class="domain-tag">Digital Retail</span>
+      </div>
+      <a class="row-cta">View →</a>
+    </div>
+
+    <div class="list-row" style="opacity:.5;justify-content:center;text-align:center;display:flex;padding:32px 0;border-bottom:none">
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dr-mute)">
+        + 87 more members · Load full index →
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL SECTION (sample profile click-through) -->
+<section class="detail-section">
+  <div class="detail-inner">
+    <div class="detail-eyebrow">Sample Member Profile</div>
+    <h2 class="detail-title">What you see when you <em>click a member.</em></h2>
+    <p class="detail-sub">Every profile is generated and refreshed yearly by DR's AI Summary engine — pointed at thread history instead of single threads.</p>
+
+    <div class="profile-card">
+
+      <div class="profile-header">
+        <div class="profile-avatar">CH</div>
+        <div class="profile-name">
+          <h3>Craig Hambley</h3>
+          <div class="handle">@craigh · Super Moderator · Joined May 2011</div>
+          <div class="org">Hybrid · Dealer Web Operator · Ontario, Canada</div>
+        </div>
+        <div class="profile-tenure">
+          <strong>14 yrs</strong>
+          Tenure
+        </div>
+      </div>
+
+      <div class="ai-summary">
+        <div class="ai-summary-lbl">AI-Generated Bio · Refreshed Yearly</div>
+        <p>
+          Long-time Super Moderator with deep, practical expertise in the areas dealers care about most: dealership
+          websites, lead data integrations, vehicle photography, and forum infrastructure itself. WordPress power user,
+          ADF / STAR / DMS-feed expert, and a consistent helper who bridges technical detail with real dealership outcomes.
+          One of the members whose value goes well beyond posting — he actually moves the needle.
+        </p>
+      </div>
+
+      <div class="profile-grid">
+
+        <div class="profile-block">
+          <h4>Domain Expertise · Last 5 Years</h4>
+          <div class="domain-row">
+            <div class="domain-name">Dealer Web Platforms</div>
+            <div class="domain-track"><div class="domain-fill" style="width:92%"></div></div>
+            <div class="domain-count">412</div>
+          </div>
+          <div class="domain-row">
+            <div class="domain-name">Lead Data / Integrations</div>
+            <div class="domain-track"><div class="domain-fill" style="width:74%"></div></div>
+            <div class="domain-count">331</div>
+          </div>
+          <div class="domain-row">
+            <div class="domain-name">Photography & Media</div>
+            <div class="domain-track"><div class="domain-fill" style="width:58%"></div></div>
+            <div class="domain-count">259</div>
+          </div>
+          <div class="domain-row">
+            <div class="domain-name">SEO / Marketing</div>
+            <div class="domain-track"><div class="domain-fill" style="width:41%"></div></div>
+            <div class="domain-count">183</div>
+          </div>
+          <div class="domain-row">
+            <div class="domain-name">Marketplaces</div>
+            <div class="domain-track"><div class="domain-fill" style="width:33%"></div></div>
+            <div class="domain-count">147</div>
+          </div>
+          <div class="domain-row">
+            <div class="domain-name">Forum Strategy</div>
+            <div class="domain-track"><div class="domain-fill" style="width:28%"></div></div>
+            <div class="domain-count">126</div>
+          </div>
+        </div>
+
+        <div class="profile-block">
+          <h4>Contribution Pattern</h4>
+          <div class="contrib-pattern">
+            <div class="contrib-row"><span>Question Answered</span><span>54%</span></div>
+            <div class="contrib-bar"><div class="contrib-bar-fill" style="width:54%"></div></div>
+            <div class="contrib-row"><span>Original Insight</span><span>22%</span></div>
+            <div class="contrib-bar"><div class="contrib-bar-fill" style="width:22%"></div></div>
+            <div class="contrib-row"><span>Tutorial / How-to</span><span>11%</span></div>
+            <div class="contrib-bar"><div class="contrib-bar-fill" style="width:11%"></div></div>
+            <div class="contrib-row"><span>Vendor Review</span><span>7%</span></div>
+            <div class="contrib-bar"><div class="contrib-bar-fill" style="width:7%"></div></div>
+            <div class="contrib-row"><span>Debate / Counter</span><span>6%</span></div>
+            <div class="contrib-bar"><div class="contrib-bar-fill" style="width:6%"></div></div>
+          </div>
+
+          <h4 style="margin-top:36px">Earned Awards</h4>
+          <div class="awards-row">
+            <div class="award-medallion" data-label="Authority">A</div>
+            <div class="award-medallion" data-label="Mentor">M</div>
+            <div class="award-medallion" data-label="Founder Tier">★</div>
+            <div class="award-medallion" data-label="Web Expert">W</div>
+            <div class="award-medallion" data-label="Magnetic">♡</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+  <div class="how-inner">
+    <div class="how-eyebrow">Methodology</div>
+    <h2 class="how-title">No upvotes. <em>No popularity contests.</em></h2>
+    <p class="how-sub">
+      The index is built from what members actually post — not who likes them.
+    </p>
+
+    <div class="how-grid">
+
+      <div class="how-step">
+        <div class="how-step-num">01</div>
+        <h3>Every post is classified.</h3>
+        <p>
+          The same AI engine that powers DealerRefresh's thread summaries reads each post and tags it on two axes:
+          <em>Domain</em> (Inventory, CRM, Digital Retail, etc. — 14 categories mapped to forum structure) and
+          <em>Contribution Type</em> (Original Insight, Question Answered, Tutorial, Vendor Review, Debate, etc.).
+        </p>
+        <div class="note">No human curation. No voting.</div>
+      </div>
+
+      <div class="how-step">
+        <div class="how-step-num">02</div>
+        <h3>Patterns surface, not scores.</h3>
+        <p>
+          We don't add the tags into a single "Pioneer Score" — that would just reward volume. Instead we show the
+          <em>shape</em> of each member's contribution: which domains they consistently post in, and what kind of posts
+          they make. Two members can both lead the index from completely different angles.
+        </p>
+        <div class="note">Domain depth ≠ post count.</div>
+      </div>
+
+      <div class="how-step">
+        <div class="how-step-num">03</div>
+        <h3>Awards reflect contribution shape.</h3>
+        <p>
+          Members earn awards tied to their actual patterns — Authority (high Original Insight rate in a single domain),
+          Mentor (high Question Answered rate), Cross-Domain (top 5 in 3+ domains), Veteran (10+ years active), and so on.
+          Built into the existing DR AwardSystem so they show up on every post the member makes.
+        </p>
+        <div class="note">Earned, not awarded by hand.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2>Open source. <em>Always was.</em></h2>
+  <p>
+    DealerRefresh has been the room where car people share what actually works for twenty years.
+    The Top100 just makes the depth of that room visible to the rest of the industry.
+  </p>
+  <a href="#" class="footer-cta-btn">Browse the full index →</a>
+  <div class="legal">DealerRefresh Top100 · Updated yearly · Powered by DR AI Summary Engine</div>
+</section>
+
+</body>
+</html>
